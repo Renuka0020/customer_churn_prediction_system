@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Telecom Customer Churn Prediction</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(120deg, #1d2671, #c33764);
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 0;
+        }
+
+        .card {
+            background: #ffffff;
+            width: 520px;
+            border-radius: 15px;
+            padding: 25px 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+        }
+
+        h2 {
+            text-align: center;
+            color: #1d2671;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 14px;
+            color: #333;
+            display: block;
+            margin-top: 12px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: linear-gradient(120deg, #1d2671, #c33764);
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.95;
+            transform: scale(1.02);
+        }
+
+        .result {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .stay {
+            color: green;
+        }
+
+        .churn {
+            color: red;
+        }
+
+        /* -------- TABLE FIX -------- */
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 25px;
+        }
+
+        table {
+            min-width: 800px;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th {
+            background: #1d2671;
+            color: white;
+            padding: 8px;
+        }
+
+        td {
+            padding: 8px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        tr:nth-child(even) {
+            background: #f2f2f2;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="card">
+
+        <h2>Telecom Customer Churn</h2>
+        <p class="subtitle">Predict whether a customer will stay or leave</p>
+
+        <form method="POST">
+
+            <label>Gender</label>
+            <select name="gender" required>
+                <option value="0">Female</option>
+                <option value="1">Male</option>
+            </select>
+
+            <label>Senior Citizen</label>
+            <select name="senior" required>
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </select>
+
+            <label>Partner</label>
+            <select name="partner" required>
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </select>
+
+            <label>Dependents</label>
+            <select name="dependents" required>
+                <option value="0">No</option>
+                <option value="1">Yes</option>
+            </select>
+
+            <label>Tenure (Months)</label>
+            <input type="number" name="tenure" required>
+
+            <label>Monthly Charges (₹)</label>
+            <input type="number" step="any" name="monthly" required>
+
+            <label>Total Charges (₹)</label>
+            <input type="number" step="any" name="total" required>
+
+            <button type="submit">Predict Churn</button>
+        </form>
+
+        {% if prediction %}
+        <div class="result {% if 'STAY' in prediction %}stay{% else %}churn{% endif %}">
+            {{ prediction }} <br>
+            Churn Probability: {{ probability }}
+        </div>
+        {% endif %}
+
+        {% if history %}
+        <div class="table-wrapper">
+            <table>
+                <tr>
+                    <th>Gender</th>
+                    <th>Senior</th>
+                    <th>Partner</th>
+                    <th>Dependents</th>
+                    <th>Tenure</th>
+                    <th>Monthly</th>
+                    <th>Total</th>
+                    <th>Prediction</th>
+                    <th>Probability</th>
+                </tr>
+
+                {% for row in history %}
+                <tr>
+                    <td>{{ row[0] }}</td>
+                    <td>{{ row[1] }}</td>
+                    <td>{{ row[2] }}</td>
+                    <td>{{ row[3] }}</td>
+                    <td>{{ row[4] }}</td>
+                    <td>{{ row[5] }}</td>
+                    <td>{{ row[6] }}</td>
+                    <td>{{ row[7] }}</td>
+                    <td>{{ row[8] }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+
+<footer>
+    © 2026 | Telecom Customer Churn Prediction | ML Project
+</footer>
+
+</body>
+</html>
